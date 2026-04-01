@@ -1,0 +1,110 @@
+<html>
+        <head><title>Downloaded HTML</title></head>
+        <body>
+            <pre style="white-space: pre-wrap; word-wrap: break-word;"><!DOCTYPE html>
+<html>
+<head>
+  <title>BareWithMe Ultimate</title>
+  <style>
+    body { font-family: Arial; background:#e0f7fa; text-align:center; padding:20px; }
+    .card { background:white; padding:20px; border-radius:15px; max-width:600px; margin:auto; box-shadow:0 0 15px rgba(0,0,0,0.2); }
+    button { display:block; margin:10px auto; padding:12px; width:80%; border:none; border-radius:10px; background-color:#26a69a; color:white; font-size:16px; cursor:pointer; }
+    button:hover{ background-color:#00796b; }
+    img#bear{ width:180px; margin-bottom:10px; transition: transform 0.3s ease; }
+    #score,#feedback,#level,#badges{ font-weight:bold; margin-top:10px; }
+    #moodMeter{ margin:10px auto; padding:10px; width:60%; background-color:#b2dfdb; border-radius:10px; }
+  </style>
+</head>
+<body>
+
+<div class="card" id="game">
+  <h1>BareWithMe Ultimate 🐻</h1>
+  <img id="bear" src="https://i.imgur.com/0oD0i0E.png" alt="Bear Character">
+  <p id="scenario">Click Start to begin your mental wellness journey!</p>
+  <div id="choices"><button onclick="nextQuestion()">Start</button></div>
+  <p id="feedback"></p>
+  <p id="score">Score: 0</p>
+  <p id="level">Level: 1</p>
+  <p id="badges">Badges: None</p>
+  <div id="moodMeter">Bear Mood: 🙂 Neutral</div>
+  <audio id="soundHappy" src="https://www.soundjay.com/human/sounds/applause-01.mp3"></audio>
+  <audio id="soundSad" src="https://www.soundjay.com/human/sounds/sigh-01.mp3"></audio>
+</div>
+
+<script>
+let current=-1, score=0, level=1, bearMood="neutral", badges=[];
+
+const scenarios=[
+  { question:"You feel stressed because of exams. What should you do?",
+    choices:["Ignore it and scroll social media","Talk to a friend or family member","Eat snacks endlessly"],
+    correct:1, bearHappy:"https://i.imgur.com/0oD0i0E.png", bearSad:"https://i.imgur.com/p3y6gUc.png",
+    feedback:["Scrolling won’t help, try healthy coping.","Great! Sharing your stress helps you feel better.","Eating won’t solve your stress. Try something else."]
+  },
+  { question:"You feel anxious before a presentation. What do you do?",
+    choices:["Avoid practicing and hope for the best","Take deep breaths and prepare well","Complain and procrastinate"],
+    correct:1, bearHappy:"https://i.imgur.com/0oD0i0E.png", bearSad:"https://i.imgur.com/p3y6gUc.png",
+    feedback:["Avoiding increases anxiety.","Yes! Preparing and calming your mind is best.","Procrastination won’t help your anxiety."]
+  },
+  { question:"A friend upset you. How do you handle it?",
+    choices:["Yell and blame them","Talk calmly about your feelings","Stay silent and bottle it up"],
+    correct:1, bearHappy:"https://i.imgur.com/0oD0i0E.png", bearSad:"https://i.imgur.com/p3y6gUc.png",
+    feedback:["Anger escalates problems.","Yes! Talking calmly helps resolve issues.","Bottling feelings may increase stress."]
+  },
+  { question:"You feel lonely and sad at home. What do you do?",
+    choices:["Call a friend or family member","Stay in bed all day","Play games endlessly"],
+    correct:0, bearHappy:"https://i.imgur.com/0oD0i0E.png", bearSad:"https://i.imgur.com/p3y6gUc.png",
+    feedback:["Connecting with loved ones helps your mood!","Staying in bed may worsen your sadness.","Games alone won’t solve loneliness."]
+  }
+];
+
+function nextQuestion(choice=null){
+  const bearImg=document.getElementById("bear");
+  const soundHappy=document.getElementById("soundHappy");
+  const soundSad=document.getElementById("soundSad");
+
+  if(current>=0 && choice!==null){
+    const q=scenarios[current];
+    document.getElementById("feedback").innerText=q.feedback[choice];
+
+    if(choice===q.correct){
+      score++; bearMood="happy"; bearImg.src=q.bearHappy; bearImg.style.transform="scale(1.2)"; soundHappy.play();
+    }else{ bearMood="sad"; bearImg.src=q.bearSad; bearImg.style.transform="scale(0.9)"; soundSad.play(); }
+    document.getElementById("score").innerText="Score: "+score;
+    updateMood();
+    checkBadges();
+  }
+
+  current++;
+  if(current>=scenarios.length){
+    level++; current=0; document.getElementById("level").innerText="Level: "+level;
+    alert("🎉 You completed a level! Bear is proud of you!");
+  }
+
+  const q=scenarios[current];
+  document.getElementById("scenario").innerText=q.question;
+  let buttonsHtml="";
+  for(let i=0;i<q.choices.length;i++){
+    buttonsHtml+=`<button onclick="nextQuestion(${i})">${q.choices[i]}</button>`;
+  }
+  document.getElementById("choices").innerHTML=buttonsHtml;
+  document.getElementById("feedback").innerText="";
+}
+
+function updateMood(){
+  const moodMeter=document.getElementById("moodMeter");
+  if(bearMood==="happy"){ moodMeter.innerText="Bear Mood: 😄 Happy"; moodMeter.style.backgroundColor="#a5d6a7"; }
+  else if(bearMood==="sad"){ moodMeter.innerText="Bear Mood: 😔 Sad"; moodMeter.style.backgroundColor="#ef9a9a"; }
+  else{ moodMeter.innerText="Bear Mood: 🙂 Neutral"; moodMeter.style.backgroundColor="#b2dfdb"; }
+}
+
+function checkBadges(){
+  if(score>=2 && !badges.includes("Helper Badge")){ badges.push("Helper Badge"); }
+  if(score>=4 && !badges.includes("Friend Badge")){ badges.push("Friend Badge"); }
+  document.getElementById("badges").innerText="Badges: "+(badges.length>0?badges.join(", "):"None");
+}
+</script>
+
+</body>
+</html></pre>
+        </body>
+    </html>
